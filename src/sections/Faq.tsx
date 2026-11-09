@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { Plus } from 'lucide-react'
+import { Plus } from '@phosphor-icons/react'
 import { useState } from 'react'
 
 import { Container } from '../components/Container'

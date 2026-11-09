@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Download as DownloadIcon } from 'lucide-react'
+import { ArrowRight, Check, Download as DownloadIcon } from '@phosphor-icons/react'
 
 import { Aurora } from '../components/Aurora'
 import { Button } from '../components/Button'

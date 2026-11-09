@@ -1,4 +1,4 @@
-import { Languages, Monitor, MonitorPlay, ShieldCheck, Type, Video, WifiOff } from 'lucide-react'
+import { Monitor, MonitorPlay, ShieldCheck, TextT, Translate, VideoCamera, WifiSlash } from '@phosphor-icons/react'
 import type { ReactElement } from 'react'
 
 import { Container } from '../components/Container'
@@ -9,12 +9,12 @@ import { compatible } from '../content'
 // with, so nothing here has to be invented.
 const marks: Record<string, ReactElement> = {
   monitor: <Monitor />,
-  video: <Video />,
+  video: <VideoCamera />,
   'monitor-play': <MonitorPlay />,
   projector: <MonitorPlay />,
-  type: <Type />,
-  languages: <Languages />,
-  'wifi-off': <WifiOff />,
+  type: <TextT />,
+  languages: <Translate />,
+  'wifi-off': <WifiSlash />,
   'shield-check': <ShieldCheck />,
 }
 
@@ -31,7 +31,7 @@ export function LogoCloud() {
             {doubled.map((item, i) => (
               <li
                 key={`${item.label}-${i}`}
-                className="flex items-center gap-2.5 text-[16px] font-medium tracking-tight text-fg/45 [&_svg]:size-5 [&_svg]:stroke-[1.6]"
+                className="flex items-center gap-2.5 text-[16px] font-medium tracking-tight text-fg/45 [&_svg]:size-5"
               >
                 {marks[item.icon]}
                 <span className={item.icon === 'languages' ? 'font-tamil' : undefined}>{item.label}</span>

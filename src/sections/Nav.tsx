@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { Menu, X } from 'lucide-react'
+import { List, X } from '@phosphor-icons/react'
 import { useEffect, useState } from 'react'
 
 import { Button } from '../components/Button'
@@ -64,7 +64,7 @@ export function Nav() {
           onClick={() => setOpen((v) => !v)}
           className="grid size-9 place-items-center rounded-[12px] text-fg transition-colors hover:bg-white/[0.06] md:hidden"
         >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          {open ? <X className="size-5" /> : <List className="size-5" />}
         </button>
       </motion.nav>
 

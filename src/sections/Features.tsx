@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { ArrowRight, Check, ChevronDown, ChevronUp } from 'lucide-react'
+import { ArrowRight, CaretDown, CaretUp, Check } from '@phosphor-icons/react'
 import type { ReactElement } from 'react'
 
 import { Container } from '../components/Container'
@@ -128,8 +128,8 @@ function QueueVisual() {
               <p className={cx('truncate text-[10px] text-faint', row.tamil && 'font-tamil')}>{row.text}</p>
             </div>
             <div className="flex flex-col text-faint">
-              <ChevronUp className="size-3" />
-              <ChevronDown className="size-3" />
+              <CaretUp className="size-3" />
+              <CaretDown className="size-3" />
             </div>
           </motion.li>
         ))}
