@@ -1,0 +1,342 @@
+import { AnimatePresence, motion } from 'motion/react'
+import { useState } from 'react'
+
+import { Container } from '../components/Container'
+import { Reveal } from '../components/Reveal'
+import { SectionHeading } from '../components/SectionHeading'
+import { showcase } from '../content'
+import { cx } from '../lib/cx'
+
+export function Showcase() {
+  const [active, setActive] = useState(showcase.tabs[0].key)
+  return (
+    <section className="border-t border-line py-24 sm:py-32">
+      <Container>
+        <SectionHeading eyebrow={showcase.eyebrow} title={showcase.title} align="left" />
+        <div className="mt-12 grid gap-8 lg:grid-cols-[320px_1fr] lg:gap-12">
+          <Reveal>
+            <ul className="flex flex-col gap-1">
+              {showcase.tabs.map((tab) => {
+                const isActive = tab.key === active
+                return (
+                  <li key={tab.key}>
+                    <button
+                      type="button"
+                      onClick={() => setActive(tab.key)}
+                      aria-pressed={isActive}
+                      className={cx(
+                        'relative w-full rounded-card-sm px-5 py-4 text-left transition-colors',
+                        isActive ? 'bg-surface' : 'hover:bg-white/[0.03]',
+                      )}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="showcase-active"
+                          className="depth absolute inset-0 rounded-card-sm"
+                          transition={{ type: 'spring', stiffness: 400, damping: 36 }}
+                        />
+                      )}
+                      <span className={cx('relative block text-[16px] font-semibold', isActive ? 'text-fg' : 'text-muted')}>
+                        {tab.title}
+                      </span>
+                      <span className="relative mt-1 block text-[14px] leading-relaxed text-muted">{tab.description}</span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <div className="depth relative min-h-[420px] overflow-hidden rounded-card bg-surface shadow-glow sm:aspect-[16/10] sm:min-h-0">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={active}
+                  initial={{ opacity: 0, y: 12, scale: 0.99 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -8, scale: 0.99 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 p-5 sm:p-7"
+                >
+                  {active === 'verses' && <VersesPanel />}
+                  {active === 'queue' && <QueuePanel />}
+                  {active === 'output' && <OutputPanel />}
+                  {active === 'design' && <DesignPanel />}
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </Reveal>
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+const chapter = [
+  {
+    n: 14,
+    text: 'And as Moses lifted up the serpent in the wilderness, even so must the Son of man be lifted up:',
+  },
+  {
+    n: 15,
+    text: 'That whosoever believeth in him should not perish, but have eternal life.',
+  },
+  {
+    n: 16,
+    text: 'For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish.',
+  },
+  {
+    n: 17,
+    text: 'For God sent not his Son into the world to condemn the world; but that the world through him might be saved.',
+  },
+  {
+    n: 18,
+    text: 'He that believeth on him is not condemned: but he that believeth not is condemned already.',
+  },
+]
+
+function VersesPanel() {
+  return (
+    <div className="flex h-full flex-col">
+      <div className="flex items-center justify-between border-b border-line pb-3">
+        <div className="flex items-baseline gap-3">
+          <span className="text-[15px] font-semibold">John 3</span>
+          <span className="text-[11px] text-faint">Chapter 3 of 21</span>
+        </div>
+        <div className="flex items-center gap-1 text-[11px] text-muted">
+          <span className="depth relative grid size-6 place-items-center rounded-[7px]">‹</span>
+          <span className="depth relative grid size-6 place-items-center rounded-[7px]">›</span>
+        </div>
+      </div>
+
+      <ul className="mt-2 flex min-h-0 flex-col gap-0.5 overflow-hidden">
+        {chapter.map((verse, i) => (
+          <motion.li
+            key={verse.n}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.05 }}
+            className={cx(
+              'relative flex items-start gap-3 rounded-[9px] py-1.5 pl-3 pr-3',
+              verse.n === 16 ? 'bg-white/[0.06]' : 'hover:bg-white/[0.02]',
+            )}
+          >
+            {verse.n === 16 && <span className="absolute inset-y-1.5 left-0 w-[2px] rounded-full bg-accent" />}
+            <span className={cx('w-4 shrink-0 pt-0.5 text-[10px] tabular-nums', verse.n === 16 ? 'text-accent' : 'text-faint')}>
+              {verse.n}
+            </span>
+            <p className={cx('line-clamp-2 text-[12px] leading-snug', verse.n === 16 ? 'text-fg' : 'text-muted')}>
+              {verse.text}
+            </p>
+          </motion.li>
+        ))}
+      </ul>
+
+      <p className="mt-auto pt-2 text-[10px] text-faint">Click a verse to project it · right-click to queue it</p>
+    </div>
+  )
+}
+
+const playlist = [
+  { ref: 'John 3:16', text: 'For God so loved the world, that he gave his only begotten Son…' },
+  { ref: 'Romans 8:28', text: 'And we know that all things work together for good to them that love God…' },
+  { ref: 'சங்கீதம் 37:4', text: 'உன் மனதின் விருப்பங்களைக் கர்த்தரிடத்தில் வை…', tamil: true },
+  { ref: '1 John 1:9', text: 'If we confess our sins, he is faithful and just to forgive us our sins…' },
+]
+
+function QueuePanel() {
+  return (
+    <div className="flex h-full flex-col">
+      <div className="flex items-center justify-between border-b border-line pb-3">
+        <div className="flex items-baseline gap-3">
+          <span className="text-[15px] font-semibold">Queue</span>
+          <span className="text-[11px] text-faint">4 slides</span>
+        </div>
+        <div className="flex items-center gap-1 text-[10px] text-muted">
+          <span className="depth relative grid size-6 place-items-center rounded-[7px]">↑</span>
+          <span className="depth relative grid size-6 place-items-center rounded-[7px]">↓</span>
+          <span className="depth relative grid size-6 place-items-center rounded-[7px]">×</span>
+          <span className="depth relative grid size-6 place-items-center rounded-[7px] px-2">Clear</span>
+        </div>
+      </div>
+
+      <ul className="mt-2 flex min-h-0 flex-col gap-1 overflow-hidden">
+        {playlist.map((item, i) => (
+          <motion.li
+            key={item.ref}
+            initial={{ opacity: 0, x: 8 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: i * 0.06 }}
+            className={cx(
+              'relative flex items-center gap-3 rounded-[10px] py-2 pl-3 pr-3',
+              i === 0 ? 'bg-white/[0.06]' : 'bg-white/[0.015]',
+            )}
+          >
+            {i === 0 && <span className="absolute inset-y-2 left-0 w-[2px] rounded-full bg-accent" />}
+            <div className="min-w-0 flex-1">
+              <p className={cx('truncate text-[12px]', i === 0 ? 'text-fg' : 'text-muted', item.tamil && 'font-tamil')}>
+                {item.ref}
+              </p>
+              <p className={cx('truncate text-[11px] text-faint', item.tamil && 'font-tamil')}>{item.text}</p>
+            </div>
+            {i === 0 && <span className="shrink-0 rounded-[5px] bg-accent/15 px-1.5 py-0.5 text-[9px] text-accent">LIVE</span>}
+          </motion.li>
+        ))}
+      </ul>
+
+      <div className="mt-auto flex items-center justify-between pt-2 text-[10px] text-faint">
+        <span>← → step through live</span>
+        <span>Left/Right changes what the room sees</span>
+      </div>
+    </div>
+  )
+}
+
+const outputScreens = [
+  { id: '1', label: 'DELL U2422H', role: 'Main', detail: '1920 × 1080 · primary' },
+  { id: '2', label: 'EPSON EB-X06', role: 'Lower', detail: '1024 × 768 · extended' },
+  { id: '3', label: 'OBS canvas', role: 'Lower', detail: 'captured, not a display' },
+]
+
+function OutputPanel() {
+  return (
+    <div className="flex h-full flex-col gap-3">
+      <div className="flex items-center justify-between border-b border-line pb-3">
+        <div className="flex items-baseline gap-3">
+          <span className="text-[15px] font-semibold">Output</span>
+          <span className="text-[11px] text-faint">3 screens detected</span>
+        </div>
+        <span className="depth relative rounded-[7px] px-2 py-1 text-[10px] text-muted">Identify Monitors</span>
+      </div>
+
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-2 sm:grid-cols-3">
+        {outputScreens.map((screen, i) => (
+          <motion.div
+            key={screen.id}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.06 }}
+            className={cx(
+              'depth relative flex min-h-0 flex-col rounded-[10px] p-2.5',
+              screen.role === 'Main' ? 'bg-white/[0.06] [--depth-edge:rgb(255_255_255/0.2)]' : 'bg-white/[0.02]',
+            )}
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] text-faint">Screen {screen.id}</span>
+              <span
+                className={cx(
+                  'shrink-0 rounded-[5px] px-1.5 py-0.5 text-[9px] font-medium',
+                  screen.role === 'Main' ? 'bg-accent/20 text-accent' : 'bg-white/[0.07] text-muted',
+                )}
+              >
+                {screen.role}
+              </span>
+            </div>
+            <div className="mt-2 aspect-[16/9] rounded-[7px] bg-[radial-gradient(120%_100%_at_30%_0%,#33402f,#101410_65%)] shadow-[inset_0_0_20px_6px_rgb(0_0_0/0.45)]" />
+            <p className="mt-2 truncate text-[11px] text-muted">{screen.label}</p>
+            <p className="truncate text-[9px] text-faint">{screen.detail}</p>
+          </motion.div>
+        ))}
+      </div>
+
+      <div className="depth relative flex items-center gap-3 rounded-[10px] bg-black/40 px-3 py-2">
+        <span className="shrink-0 rounded-[5px] bg-accent/20 px-1.5 py-0.5 text-[9px] font-medium text-accent">Lower</span>
+        <p className="min-w-0 flex-1 truncate font-tamil text-[11px] text-white/85">அன்பிற்குரியவர்களுக்கு எல்லாம் நன்மையாக நடக்கும்…</p>
+        <span className="shrink-0 text-[9px] text-faint">Match main: off</span>
+      </div>
+    </div>
+  )
+}
+
+function DesignPanel() {
+  return (
+    <div className="flex h-full flex-col gap-3">
+      <div className="flex items-center justify-between border-b border-line pb-3">
+        <span className="text-[15px] font-semibold">Design</span>
+        <span className="text-[10px] text-faint">Applies to the projector, not the panel</span>
+      </div>
+
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="flex flex-col gap-3">
+          <p className="text-[10px] uppercase tracking-[0.12em] text-faint">Typography</p>
+          <Slider label="Font size" value={100} unit="%" />
+          <Slider label="Line height" value={120} unit="%" />
+          <div className="hidden sm:block">
+            <Slider label="Max size" value={240} unit="px" />
+          </div>
+          <div className="depth relative flex h-8 items-center justify-between rounded-[8px] bg-white/[0.03] px-2.5 text-[11px]">
+            <span className="text-muted">Letter case</span>
+            <span className="text-faint">Normal ▾</span>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-3">
+          <p className="text-[10px] uppercase tracking-[0.12em] text-faint">Colour</p>
+          <div className="flex flex-col gap-1.5">
+            {[
+              { label: 'Verse', hex: '#FFFFFF' },
+              { label: 'Reference', hex: '#B5CEA5' },
+              { label: 'Secondary', hex: '#D6E4C9' },
+            ].map((swatch) => (
+              <div key={swatch.label} className="flex items-center gap-2 text-[11px]">
+                <span className="depth relative size-5 shrink-0 rounded-[6px]" style={{ background: swatch.hex }} />
+                <span className="text-muted">{swatch.label}</span>
+                <span className="ml-auto font-mono text-[10px] text-faint">{swatch.hex}</span>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-1 text-[10px] uppercase tracking-[0.12em] text-faint">Background</p>
+          <div className="flex gap-1.5">
+            {[
+              'linear-gradient(135deg,#2f3a2c,#101410)',
+              'linear-gradient(135deg,#3b3630,#14110f)',
+              'linear-gradient(135deg,#243038,#0e1114)',
+              'repeating-conic-gradient(#2a2d2a 0% 25%, #1a1d1a 0% 50%)',
+            ].map((bg, i) => (
+              <span
+                key={i}
+                className={cx(
+                  'depth relative h-9 flex-1 rounded-[8px]',
+                  i === 0 && '[--depth-edge:rgb(181_206_165/0.6)]',
+                )}
+                style={{ background: bg, backgroundSize: i === 3 ? '8px 8px' : undefined }}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
+        {['Outline 4px', 'Drop shadow', 'Vignette', 'Transparent stage'].map((chip, i) => (
+          <span
+            key={chip}
+            className={cx(
+              'depth relative rounded-[7px] px-2 py-1',
+              i < 3 ? 'bg-accent/12 text-accent' : 'bg-white/[0.03] text-muted',
+            )}
+          >
+            {chip}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function Slider({ label, value, unit }: { label: string; value: number; unit: string }) {
+  return (
+    <div>
+      <div className="flex items-baseline justify-between text-[10px]">
+        <span className="text-muted">{label}</span>
+        <span className="tabular-nums text-faint">
+          {value}
+          {unit}
+        </span>
+      </div>
+      <div className="mt-1.5 h-1 rounded-full bg-white/[0.08]">
+        <div className="h-full rounded-full bg-accent" style={{ width: `${Math.min(value, 100)}%` }} />
+      </div>
+    </div>
+  )
+}
