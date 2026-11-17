@@ -3,7 +3,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import { cx } from '../lib/cx'
 
 type Variant = 'primary' | 'secondary' | 'ghost'
-type Size = 'md' | 'lg'
+type Size = 'sm' | 'md' | 'lg'
 
 const base =
   'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium transition-[background-color,color,transform,box-shadow] duration-200 active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0'
@@ -15,8 +15,9 @@ const variants: Record<Variant, string> = {
   ghost: 'text-muted hover:bg-white/[0.06] hover:text-fg',
 }
 
-// Heights match the inputs they sit beside: md = 44px, lg = 52px.
+// Heights match the inputs they sit beside: sm = 36px, md = 44px, lg = 52px.
 const sizes: Record<Size, string> = {
+  sm: 'h-9 rounded-[12px] px-3.5 text-[13px]',
   md: 'h-11 rounded-control px-5 text-[14px]',
   lg: 'h-13 rounded-control-lg px-6 text-[15px]',
 }

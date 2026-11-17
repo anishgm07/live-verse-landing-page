@@ -57,15 +57,20 @@ export function Nav() {
             {nav.cta.label}
           </Button>
         </div>
-        <button
-          type="button"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="grid size-9 place-items-center rounded-[12px] text-fg transition-colors hover:bg-white/[0.06] md:hidden"
-        >
-          {open ? <X className="size-5" /> : <List className="size-5" />}
-        </button>
+        <div className="flex items-center gap-1.5 md:hidden">
+          <Button href={nav.cta.href} size="sm">
+            {nav.cta.label}
+          </Button>
+          <button
+            type="button"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="grid size-9 place-items-center rounded-[12px] text-fg transition-colors hover:bg-white/[0.06]"
+          >
+            {open ? <X className="size-5" /> : <List className="size-5" />}
+          </button>
+        </div>
       </motion.nav>
 
       <AnimatePresence>
