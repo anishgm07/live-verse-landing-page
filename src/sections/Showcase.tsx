@@ -14,32 +14,32 @@ export function Showcase() {
       <Container>
         <SectionHeading eyebrow={showcase.eyebrow} title={showcase.title} align="left" />
         <div className="mt-12 grid items-start gap-8 lg:grid-cols-[320px_1fr] lg:gap-12">
-          <Reveal>
-            <ul className="flex flex-col gap-1">
+          <Reveal className="min-w-0">
+            <ul className="-mx-1 flex snap-x snap-mandatory gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none] lg:mx-0 lg:snap-none lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden">
               {showcase.tabs.map((tab) => {
                 const isActive = tab.key === active
                 return (
-                  <li key={tab.key}>
+                  <li key={tab.key} className="shrink-0 snap-start">
                     <button
                       type="button"
                       onClick={() => setActive(tab.key)}
                       aria-pressed={isActive}
                       className={cx(
-                        'relative w-full rounded-card-sm px-5 py-4 text-left transition-colors',
+                        'relative whitespace-nowrap rounded-full px-4 py-2 text-left transition-colors lg:w-full lg:whitespace-normal lg:rounded-card-sm lg:px-5 lg:py-4',
                         isActive ? 'bg-surface' : 'hover:bg-white/[0.03]',
                       )}
                     >
                       {isActive && (
                         <motion.span
                           layoutId="showcase-active"
-                          className="depth absolute inset-0 rounded-card-sm"
+                          className="depth absolute inset-0 rounded-full lg:rounded-card-sm"
                           transition={{ type: 'spring', stiffness: 400, damping: 36 }}
                         />
                       )}
-                      <span className={cx('relative block text-[16px] font-semibold', isActive ? 'text-fg' : 'text-muted')}>
+                      <span className={cx('relative block text-[14px] font-semibold lg:text-[16px]', isActive ? 'text-fg' : 'text-muted')}>
                         {tab.title}
                       </span>
-                      <span className="relative mt-1 block text-[14px] leading-relaxed text-muted">{tab.description}</span>
+                      <span className="relative mt-1 hidden text-[14px] leading-relaxed text-muted lg:block">{tab.description}</span>
                     </button>
                   </li>
                 )
@@ -47,7 +47,7 @@ export function Showcase() {
             </ul>
           </Reveal>
 
-          <Reveal delay={0.1} className="lg:sticky lg:top-24">
+          <Reveal delay={0.1} className="min-w-0 lg:sticky lg:top-24">
             <div className="depth relative min-h-[420px] overflow-hidden rounded-card bg-surface shadow-glow sm:aspect-[16/10] sm:min-h-0">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -56,7 +56,7 @@ export function Showcase() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -8, scale: 0.99 }}
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute inset-0 p-5 sm:p-7"
+                  className="relative p-5 sm:absolute sm:inset-0 sm:p-7"
                 >
                   {active === 'verses' && <VersesPanel />}
                   {active === 'queue' && <QueuePanel />}
@@ -159,7 +159,7 @@ function QueuePanel() {
           <span className="depth relative grid size-6 place-items-center rounded-[7px]">↑</span>
           <span className="depth relative grid size-6 place-items-center rounded-[7px]">↓</span>
           <span className="depth relative grid size-6 place-items-center rounded-[7px]">×</span>
-          <span className="depth relative grid size-6 place-items-center rounded-[7px] px-2">Clear</span>
+          <span className="depth relative grid h-6 min-w-6 place-items-center rounded-[7px] px-2">Clear</span>
         </div>
       </div>
 
@@ -269,7 +269,7 @@ function OutputPanel() {
         </div>
       </div>
 
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-2 sm:grid-cols-3">
+      <div className="grid min-h-0 grid-cols-1 gap-2 sm:flex-1 sm:grid-cols-3">
         {screens.map((screen, i) => (
           <motion.div
             key={screen.id}
@@ -277,12 +277,12 @@ function OutputPanel() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.06 }}
             className={cx(
-              'depth relative flex min-h-0 flex-col rounded-[10px] p-2.5',
+              'depth relative grid min-h-0 grid-cols-[92px_minmax(0,1fr)] items-center gap-x-3 rounded-[10px] p-2.5 sm:flex sm:flex-col sm:items-stretch sm:gap-0',
               screen.role === 'Main' ? 'bg-white/[0.06] [--depth-edge:rgb(255_255_255/0.2)]' : 'bg-white/[0.02]',
             )}
           >
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] text-faint">Screen {screen.id}</span>
+            <div className="col-start-2 row-start-1 flex items-center justify-between gap-2">
+              <span className="truncate text-[10px] text-faint">Screen {screen.id}</span>
               <span
                 className={cx(
                   'shrink-0 rounded-[5px] px-1.5 py-0.5 text-[9px] font-medium',
@@ -292,9 +292,9 @@ function OutputPanel() {
                 {screen.role}
               </span>
             </div>
-            <div className="mt-2 aspect-[16/9] rounded-[7px] bg-[radial-gradient(120%_100%_at_30%_0%,#33402f,#101410_65%)] shadow-[inset_0_0_20px_6px_rgb(0_0_0/0.45)]" />
-            <p className="mt-2 truncate text-[11px] text-muted">{screen.label}</p>
-            <p className="truncate text-[9px] text-faint">{screen.detail}</p>
+            <div className="col-start-1 row-span-3 row-start-1 aspect-[16/9] w-[92px] rounded-[7px] bg-[radial-gradient(120%_100%_at_30%_0%,#33402f,#101410_65%)] shadow-[inset_0_0_20px_6px_rgb(0_0_0/0.45)] sm:mt-2 sm:w-auto" />
+            <p className="col-start-2 row-start-2 mt-0.5 truncate text-[11px] text-muted sm:mt-2">{screen.label}</p>
+            <p className="col-start-2 row-start-3 truncate text-[9px] text-faint">{screen.detail}</p>
           </motion.div>
         ))}
       </div>

@@ -24,7 +24,7 @@ export function Features() {
     <section id="features" className="scroll-mt-24 py-24 sm:py-32">
       <Container>
         <SectionHeading eyebrow={features.eyebrow} title={features.title} description={features.description} />
-        <div className="mt-14 grid auto-rows-[320px] grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="mt-14 grid grid-cols-1 gap-4 lg:grid-cols-3">
           {features.items.map((item, i) => {
             const Visual = visuals[item.key]
             return (
@@ -37,13 +37,13 @@ export function Features() {
                 <article
                   className="depth group relative flex h-full flex-col overflow-hidden rounded-card bg-surface shadow-glow transition-colors duration-300 hover:[--depth-edge:rgb(255_255_255/0.22)]"
                 >
-                  <div className="relative flex-1 overflow-hidden">
+                  <div className="relative h-[232px] overflow-hidden">
                     <Visual />
                   </div>
-                  {/* Fixed height so dividers line up across a row regardless of copy length. */}
-                  <div className="relative h-[88px] border-t border-line px-6 pt-4">
+                  {/* Minimum height so dividers line up across a row; below sm the copy takes the rows it needs. */}
+                  <div className="relative min-h-[88px] border-t border-line px-6 pt-4">
                     <h3 className="text-[16px] font-semibold tracking-tight">{item.title}</h3>
-                    <p className="mt-1 line-clamp-2 text-[14px] leading-snug text-muted">{item.description}</p>
+                    <p className="mt-1 line-clamp-none text-[14px] leading-snug text-muted sm:line-clamp-2">{item.description}</p>
                   </div>
                 </article>
               </Reveal>
@@ -216,7 +216,7 @@ function ScreensVisual() {
         <span className="depth relative rounded-[7px] px-2 py-1 text-muted">Identify Monitors</span>
       </div>
 
-      <div className="grid grid-cols-2 gap-2.5">
+      <div className="mx-auto grid w-full max-w-[320px] grid-cols-2 gap-2.5">
         {screenTiles.map((tile, i) => (
           <motion.div
             key={tile.id}
@@ -245,11 +245,6 @@ function ScreensVisual() {
           </motion.div>
         ))}
       </div>
-
-      <p className="flex items-center gap-1.5 text-[10px] text-faint">
-        <ArrowRight className="size-3 text-accent" />
-        Drag a tile to match the desk — the assignment is remembered
-      </p>
     </div>
   )
 }
