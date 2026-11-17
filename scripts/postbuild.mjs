@@ -1,6 +1,6 @@
 // Strips files the Sites uploader refuses (hidden files and source maps)
 // from the build output, so `deploy.json` can point straight at dist/.
-import { readdirSync, rmSync, statSync } from 'node:fs'
+import { readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -16,3 +16,12 @@ function clean(dir) {
 }
 
 clean(fileURLToPath(new URL('../dist', import.meta.url)))
+
+// Vite's HTML build treats <link rel="canonical" href="/"> as a local asset
+// and tries to read the project root, so add the self-referential canonical
+// here instead. A relative URL resolves to whichever origin serves the page.
+const indexHtml = fileURLToPath(new URL('../dist/client/index.html', import.meta.url))
+const html = readFileSync(indexHtml, 'utf8')
+if (!html.includes('rel="canonical"')) {
+  writeFileSync(indexHtml, html.replace('</head>', '    <link rel="canonical" href="/" />\n  </head>'))
+}

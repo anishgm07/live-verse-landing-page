@@ -10,6 +10,26 @@ const app = new Hono<{ Bindings: Env }>()
 
 app.get('/api/health', (c) => c.json({ ok: true }))
 
+// crawler files are generated from the request origin so they stay correct on
+// localhost, preview URLs and a custom production domain.
+const siteOrigin = (url: string) => new URL(url).origin
+
+app.get('/robots.txt', (c) => {
+  const origin = siteOrigin(c.req.url)
+  return c.text(`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`, 200, {
+    'Cache-Control': 'public, max-age=3600',
+  })
+})
+
+app.get('/sitemap.xml', (c) => {
+  const origin = siteOrigin(c.req.url)
+  return c.body(
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${origin}/</loc>\n    <changefreq>monthly</changefreq>\n    <priority>1.0</priority>\n  </url>\n</urlset>\n`,
+    200,
+    { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' },
+  )
+})
+
 // Newsletter / waitlist capture. Wire this to your email provider or a D1
 // table; it currently just acknowledges the address.
 app.post('/api/subscribe', async (c) => {
