@@ -6,17 +6,20 @@ export function Reveal({
   children,
   delay = 0,
   className,
+  id,
   y = 18,
   once = true,
 }: {
   children: ReactNode
   delay?: number
   className?: string
+  id?: string
   y?: number
   once?: boolean
 }) {
   return (
     <motion.div
+      id={id}
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}

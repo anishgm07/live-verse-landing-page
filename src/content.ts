@@ -6,7 +6,7 @@ const repo = 'https://github.com/anishgm07/LiveVerse'
 const releases = 'https://github.com/anishgm07/LiveVerse/releases/latest'
 
 export const brand = {
-  name: 'LiveVerse',
+  name: 'VerseLive',
   tagline: 'Scripture on screen in one keystroke',
 }
 
@@ -14,6 +14,7 @@ export const nav = {
   links: [
     { label: 'Features', href: '#features' },
     { label: 'How it works', href: '#how' },
+    { label: 'Presets', href: '#presets' },
     { label: 'Languages', href: '#languages' },
     { label: 'FAQ', href: '#faq' },
   ],
@@ -26,7 +27,7 @@ export const hero = {
   title: ['Scripture on screen', 'in one keystroke'],
   highlight: 'one keystroke',
   description:
-    'A Windows app for bilingual services. Type a reference and it is on the projector — English, Tamil and Japanese, a full-screen verse or a lower third, with nothing to set up but the app itself.',
+    'A Windows app for bilingual services. Type a reference and it is on the projector — English, Tamil and Japanese, a full-screen Main or a separate Lower bar, twenty-four looks to start from, and nothing to set up but the app itself.',
   primary: { label: 'Download for Windows', href: releases },
   secondary: { label: 'See how it works', href: '#how' },
   footnote: 'No account. No fonts to install. Works offline.',
@@ -52,49 +53,63 @@ export const features = {
   eyebrow: 'Built for the operator',
   title: 'Everything you need in the thirty seconds before service',
   description:
-    'No plugins, no cloud account, no separate font install. Three Bibles, the Tamil fonts, the backgrounds and the queue all live on the presentation PC.',
+    'No plugins, no cloud account, no separate font install. Three Bibles, twenty-four built-in looks, the Tamil fonts, the backgrounds and the queue all live on the presentation PC.',
   items: [
     {
       key: 'lookup',
       title: 'Type it. It’s up.',
       description:
-        'John 3:16, jn 3 16, ヨハネ 3:16 — references resolve in English, Tamil or Japanese, and the verse lands on the projector with no network hop in between.',
+        'Paste John 3:16 (KJV) from your notes, or type jn 3 16 or Gen 5 l — three letters of a book name are enough.',
       span: 2,
     },
     {
       key: 'queue',
       title: 'Build the service in advance',
       description:
-        'Queue verses before the meeting and step through them live with the arrow keys. Recent keeps every verse already shown, and an accidental Clear can be undone.',
+        'Queue verses in advance, arrow through them live, undo a clear.',
       span: 1,
     },
     {
       key: 'languages',
-      title: 'Three languages, one install',
+      title: 'Two Bibles, three languages',
       description:
-        'English, Tamil and Japanese ship inside the app. Tamil projects as Unicode or through 120 embedded Senthamizh faces, with nothing to add to the church PC.',
+        'Two translations at once, and the interface in English, Tamil or Japanese.',
       span: 1,
     },
     {
       key: 'lower',
       title: 'Full screen, or a lower third',
       description:
-        'Send Main to the projector and a separately styled Lower bar to a second screen or the stream — its own background, alignment and type size, following Main only while Match main is ticked.',
+        'Send Main to the projector and a separately styled Lower bar to a second screen or the stream.',
       span: 2,
     },
     {
       key: 'screens',
       title: 'Every screen, mapped',
       description:
-        'Drag the display map to match the desk, flash a number on each output with Identify Monitors, then give any screen Main or Lower. The app reopens on the same projector.',
+        'Drag the display map to match the desk, Identify Monitors, then give any screen Main or Lower, with a Cut or a Fade.',
       span: 2,
     },
     {
       key: 'stage',
       title: 'Legible on any screen',
       description:
-        'Ink-normalised auto-fit, an eight-direction outline and a background library you can blur, dim and vignette — or drop out entirely for OBS.',
+        'Ink-fitted text, an eight-direction outline, and backgrounds you can blur.',
       span: 1,
+    },
+    {
+      key: 'presets',
+      title: 'Twenty-four looks, or yours',
+      description:
+        'Twenty-four looks on Psalm 23:1 — save your own, undo an apply.',
+      span: 1,
+    },
+    {
+      key: 'settings',
+      title: 'Set once, then forget it',
+      description:
+        'Theme, interface language, auto present, book-name language and per-language fonts, with 120 Senthamizh faces.',
+      span: 2,
     },
   ],
 }
@@ -113,9 +128,9 @@ export const steps = {
         'Open Output and assign Main or Lower to every detected screen. Identify Monitors flashes a number on each one if you are unsure which is which.',
     },
     {
-      title: 'Type and present',
+      title: 'Pick a look, then present',
       description:
-        'Press P, type a reference, press Enter. C blanks the screen and brings it straight back, and Page Up and Page Down walk the chapter.',
+        'Choose a Main look in Presets, or keep the default. Press P, type a reference, press Enter. C blanks the screen and brings it straight back.',
     },
   ],
 }
@@ -128,33 +143,51 @@ export const showcase = {
       key: 'verses',
       title: 'Verses',
       description:
-        'The current chapter laid out verse by verse. Click a line to project it, right-click to queue it, and turn chapters with Page Up and Page Down.',
+        'Type a reference, or click any verse in the chapter to project it.'
     },
     {
       key: 'queue',
       title: 'Queue',
       description:
-        'A prepared playlist with the active slide marked, plus Recent — everything already shown. Reorder, remove, or step forward and back while it is live.',
+        'A prepared playlist with the active slide marked, plus Recent.'
+    },
+    {
+      key: 'visuals',
+      title: 'Visuals',
+      description:
+        'Drag the screen map, identify a monitor, then pick Cut or Fade.'
     },
     {
       key: 'output',
       title: 'Output',
       description:
-        'Every detected screen, with Main or Lower assigned to it. Drag the tiles to arrange the map and keep the projector on the right output.',
+        'Main or Lower for each screen, remembered for the next launch.'
     },
     {
       key: 'design',
       title: 'Design',
       description:
-        'Type, colour, outline, shadow and background — sized independently for Main and Lower, with a preview that matches the projector exactly.',
+        'Type, colour and background for Main and Lower, sized per output.'
+    },
+    {
+      key: 'presets',
+      title: 'Presets',
+      description:
+        'Built-in and saved looks on Psalm 23:1. Apply, save, undo.'
+    },
+    {
+      key: 'settings',
+      title: 'Settings',
+      description:
+        'Theme, interface language, auto present, book-name language, fonts.'
     },
   ],
 }
 
 export const metrics: { value: number; label: string; decimals?: number; suffix?: string }[] = [
   { value: 31102, label: 'Verses in each bundled Bible' },
+  { value: 24, label: 'Built-in preset looks' },
   { value: 120, label: 'Senthamizh fonts embedded' },
-  { value: 3, label: 'Languages: English, Tamil, Japanese' },
   { value: 0, label: 'Fonts to install on the presentation PC' },
 ]
 
@@ -163,7 +196,7 @@ export const faq = {
   items: [
     {
       q: 'Does it need an internet connection?',
-      a: 'No. The English, Tamil and Japanese Bibles, the Tamil fonts and the backgrounds all ship inside the installer, so the presentation PC can stay offline. The only network feature is an optional update check.',
+      a: 'No. The English, Tamil and Japanese Bibles, the Tamil fonts, the preset looks and the backgrounds all ship inside the installer, so the presentation PC can stay offline. The only network feature is an optional update check.',
     },
     {
       q: 'Which versions of Windows?',
@@ -171,19 +204,31 @@ export const faq = {
     },
     {
       q: 'What is the Lower output?',
-      a: 'A second surface you style separately: a lower-third bar over transparent or live video for the stream, while Main keeps the full screen. It has its own background, alignment and type size, and follows Main’s type only while Match main is ticked.',
+      a: 'A second surface for the stream: a lower-third bar over transparent or live video, while Main keeps the full screen.',
     },
     {
       q: 'How does the Tamil support work?',
-      a: 'Tamil is a first-class text mode. Unicode Tamil uses the bundled Noto Sans Tamil. Legacy Senthamizh mode converts Unicode on the fly and lets you pick from 120 embedded faces, naming the missing glyph in the status bar if a face cannot render a character.',
+      a: 'Tamil is a first-class text mode. Unicode Tamil uses the bundled Noto Sans Tamil. Legacy Senthamizh mode converts Unicode on the fly and lets you pick from 120 embedded faces, naming the missing glyph in the status bar if a face cannot render a character. Each mode keeps its own verse and reference font, size and line height.',
     },
     {
       q: 'Is Japanese a full Bible?',
       a: 'Yes. A complete public-domain Japanese Bible ships alongside English and Tamil, with its own verse and reference font controls. References also accept Japanese book names.',
     },
     {
+      q: 'Can I save my own look?',
+      a: 'Yes. Presets previews the built-in looks on Psalm 23:1, and Save main look or Save lower look stores the active output under a name — saving the same name again updates it. Applying a look keeps your current verse and reading choices, and the toast can undo the apply.',
+    },
+    {
+      q: 'Is the interface available in Tamil and Japanese?',
+      a: 'Yes. First-launch setup asks for a primary Bible language, an optional secondary one and the interface language — English, Tamil or Japanese. The interface can be changed later in Settings without touching the Bibles, and it is saved separately.',
+    },
+    {
+      q: 'Why does the Lower bar have its own type settings?',
+      a: 'A lower third sits over live video, so it is sized and styled for the stream rather than for the room: its own background, alignment, font size, line height and largest size. Tick Match main and the bar follows Main typography instead.',
+    },
+    {
       q: 'Will a long verse overflow the screen?',
-      a: 'No. Text is scaled by ink height across the whole line, so a short verse and a long one keep the same apparent weight and stay inside the frame. You can also cap the maximum size.',
+      a: 'No. Text is scaled by ink height across the whole line, so a short verse and a long one keep the same apparent weight and stay inside the frame. You can also cap the largest size, separately for Main, its secondary text and Lower.',
     },
     {
       q: 'Can I show a passage like John 3:16–18?',
@@ -200,9 +245,9 @@ export const download = {
   eyebrow: 'Download',
   title: 'Install it before the service, not during it',
   description:
-    'One installer with the English, Tamil and Japanese text, the Tamil fonts and the backgrounds already inside. No account, no add-ons, nothing else to fetch.',
+    'One installer with the English, Tamil and Japanese text, the Tamil fonts, the twenty-four preset looks and the backgrounds already inside. No account, no add-ons, nothing else to fetch.',
   meta: ['Windows 10 and 11 · 64-bit', 'Version 1.0.0', 'About 45 MB'],
-  note: 'Installs per-user, so no administrator rights are needed.',
+  note: 'Installs per-user to %LOCALAPPDATA%\\Programs\\LiveVerse, so no administrator rights are needed.',
   primary: { label: 'Download for Windows', href: releases },
   secondary: { label: 'Read the FAQ', href: '#faq' },
 }
@@ -216,6 +261,7 @@ export const footer = {
       links: [
         { label: 'Features', href: '#features' },
         { label: 'How it works', href: '#how' },
+        { label: 'Presets', href: '#presets' },
         { label: 'Download', href: '#download' },
       ],
     },
@@ -236,5 +282,5 @@ export const footer = {
     },
   ],
   github: repo,
-  legal: `© ${new Date().getFullYear()} Devsigner · LiveVerse 1.0.0`,
+  legal: `© ${new Date().getFullYear()} Devsigner · VerseLive 1.0.0`,
 }

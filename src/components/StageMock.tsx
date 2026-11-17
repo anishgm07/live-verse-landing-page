@@ -25,7 +25,7 @@ export function StageMock() {
         <div className="flex min-w-0 flex-col gap-2 rounded-[12px] bg-bg/70 p-2.5 sm:gap-3 sm:p-3.5">
           <div className="flex items-center gap-2">
             <LogoMark className="size-5 rounded-[6px] sm:size-6 sm:rounded-[8px]" />
-            <span className="text-[11px] font-semibold sm:text-[12px]">LiveVerse</span>
+            <span className="text-[11px] font-semibold sm:text-[12px]">VerseLive</span>
             <span className="inline-flex items-center gap-1 rounded-[6px] bg-accent/15 px-1.5 py-0.5 text-[9px] font-medium text-accent">
               <span className="round size-1 bg-accent" />
               LIVE

@@ -3,7 +3,7 @@
 /*
   Design tokens. Everything rounded is a squircle (see the global rule below),
   so radii run a step larger than a plain border-radius would. The palette is
-  the LiveVerse app's: sage on charcoal.
+  the VerseLive app's: sage on charcoal.
 */
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;

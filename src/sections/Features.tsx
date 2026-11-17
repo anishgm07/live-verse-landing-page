@@ -15,6 +15,8 @@ const visuals: Record<string, () => ReactElement> = {
   lower: LowerVisual,
   screens: ScreensVisual,
   stage: StageVisual,
+  presets: PresetsVisual,
+  settings: SettingsVisual,
 }
 
 export function Features() {
@@ -26,10 +28,14 @@ export function Features() {
           {features.items.map((item, i) => {
             const Visual = visuals[item.key]
             return (
-              <Reveal key={item.key} delay={(i % 3) * 0.08} className={cx(item.span === 2 && 'lg:col-span-2')}>
+              <Reveal
+                key={item.key}
+                delay={(i % 3) * 0.08}
+                id={item.key === 'languages' || item.key === 'presets' ? item.key : undefined}
+                className={cx('scroll-mt-24', item.span === 2 && 'lg:col-span-2')}
+              >
                 <article
-                  id={item.key === 'languages' ? 'languages' : undefined}
-                  className="depth group relative flex h-full scroll-mt-24 flex-col overflow-hidden rounded-card bg-surface shadow-glow transition-colors duration-300 hover:[--depth-edge:rgb(255_255_255/0.22)]"
+                  className="depth group relative flex h-full flex-col overflow-hidden rounded-card bg-surface shadow-glow transition-colors duration-300 hover:[--depth-edge:rgb(255_255_255/0.22)]"
                 >
                   <div className="relative flex-1 overflow-hidden">
                     <Visual />
@@ -286,6 +292,88 @@ function MiniSlider({ label, value, max, unit }: { label: string; value: number;
       <div className="mt-1 h-1 rounded-full bg-white/[0.08]">
         <div className="h-full rounded-full bg-accent" style={{ width: `${(value / max) * 100}%` }} />
       </div>
+    </div>
+  )
+}
+
+function PresetsVisual() {
+  return (
+    <div className="absolute inset-0 flex flex-col justify-center gap-3 p-4 lg:p-5">
+      <div className="flex items-center justify-between text-[10px]">
+        <span className="uppercase tracking-[0.12em] text-faint">Presets</span>
+        <span className="rounded-[6px] bg-white/[0.04] px-1.5 py-0.5 text-muted">24 looks · Main</span>
+      </div>
+
+      <div className="depth relative rounded-[12px] bg-[radial-gradient(120%_100%_at_30%_0%,#33402f,#101410_65%)] px-3 py-2.5 [--depth-edge:rgb(181_206_165/0.45)]">
+        <p className="text-[9px] uppercase tracking-[0.14em] text-accent">Psalm 23:1</p>
+        <p className="mt-1 line-clamp-2 text-[10px] leading-snug text-white/90">The Lord is my shepherd; I shall not want.</p>
+      </div>
+
+      <div className="flex items-center gap-1.5 text-[10px]">
+        <span className="rounded-[6px] bg-accent px-2 py-1 font-medium text-[#1b231c]">Apply</span>
+        <span className="rounded-[6px] bg-white/[0.05] px-2 py-1 text-muted">Save main</span>
+        <span className="ml-auto inline-flex items-center gap-1 text-faint">
+          <Check className="size-2.5 text-accent" />
+          Undo
+        </span>
+      </div>
+    </div>
+  )
+}
+
+const settingRows: { label: string; value: string; choices?: string[]; toggle?: boolean }[] = [
+  { label: 'Theme', value: 'System', choices: ['Dark', 'Light', 'System'] },
+  { label: 'Interface language', value: 'English', choices: ['English', 'தமிழ்', '日本語'] },
+  { label: 'Auto present', value: 'On', toggle: true },
+  { label: 'Tamil encoding', value: 'Unicode', choices: ['Unicode', 'STMZH'] },
+]
+
+function SettingsVisual() {
+  return (
+    <div className="absolute inset-0 flex flex-col justify-center gap-2 p-4 lg:p-5">
+      <div className="flex items-center justify-between text-[10px]">
+        <span className="uppercase tracking-[0.12em] text-faint">Settings</span>
+        <span className="text-[9px] text-faint">Saved automatically</span>
+      </div>
+
+      <div className="flex flex-col gap-1">
+        {settingRows.map((row, i) => (
+          <motion.div
+            key={row.label}
+            initial={{ opacity: 0, y: 4 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.06, duration: 0.4 }}
+            className="depth relative flex h-8 items-center gap-2 rounded-[9px] bg-white/[0.03] px-2.5 text-[10px]"
+          >
+            <span className="shrink-0 text-muted">{row.label}</span>
+            {row.toggle ? (
+              <span className="ml-auto flex items-center gap-1.5 text-faint">
+                {row.value}
+                <span className="relative h-3.5 w-6 rounded-full bg-accent/30">
+                  <span className="absolute right-0.5 top-0.5 size-2.5 rounded-full bg-accent" />
+                </span>
+              </span>
+            ) : (
+              <span className="ml-auto flex items-center gap-0.5 text-faint">
+                {row.choices?.map((choice) => (
+                  <span
+                    key={choice}
+                    className={cx(
+                      'rounded-[4px] px-1 py-0.5',
+                      choice === row.value ? 'bg-accent/20 text-accent' : undefined,
+                    )}
+                  >
+                    {choice}
+                  </span>
+                ))}
+              </span>
+            )}
+          </motion.div>
+        ))}
+      </div>
+
+      <p className="text-[9px] text-faint">Noto Sans Tamil · 112% · 1.00×</p>
     </div>
   )
 }

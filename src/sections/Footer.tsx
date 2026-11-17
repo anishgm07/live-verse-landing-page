@@ -30,7 +30,7 @@ export function Footer() {
           <p className="text-[13px] text-faint">{footer.legal}</p>
           <a
             href={footer.github}
-            aria-label="LiveVerse on GitHub"
+            aria-label="VerseLive on GitHub"
             className="grid size-9 place-items-center rounded-[11px] text-muted transition-colors hover:bg-white/[0.06] hover:text-fg"
           >
             <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden>

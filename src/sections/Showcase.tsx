@@ -13,7 +13,7 @@ export function Showcase() {
     <section className="border-t border-line py-24 sm:py-32">
       <Container>
         <SectionHeading eyebrow={showcase.eyebrow} title={showcase.title} align="left" />
-        <div className="mt-12 grid gap-8 lg:grid-cols-[320px_1fr] lg:gap-12">
+        <div className="mt-12 grid items-start gap-8 lg:grid-cols-[320px_1fr] lg:gap-12">
           <Reveal>
             <ul className="flex flex-col gap-1">
               {showcase.tabs.map((tab) => {
@@ -47,7 +47,7 @@ export function Showcase() {
             </ul>
           </Reveal>
 
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} className="lg:sticky lg:top-24">
             <div className="depth relative min-h-[420px] overflow-hidden rounded-card bg-surface shadow-glow sm:aspect-[16/10] sm:min-h-0">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -60,8 +60,11 @@ export function Showcase() {
                 >
                   {active === 'verses' && <VersesPanel />}
                   {active === 'queue' && <QueuePanel />}
+                  {active === 'visuals' && <VisualsPanel />}
                   {active === 'output' && <OutputPanel />}
                   {active === 'design' && <DesignPanel />}
+                  {active === 'presets' && <PresetsPanel />}
+                  {active === 'settings' && <SettingsPanel />}
                 </motion.div>
               </AnimatePresence>
             </div>
@@ -192,11 +195,69 @@ function QueuePanel() {
   )
 }
 
-const outputScreens = [
-  { id: '1', label: 'DELL U2422H', role: 'Main', detail: '1920 × 1080 · primary' },
-  { id: '2', label: 'EPSON EB-X06', role: 'Lower', detail: '1024 × 768 · extended' },
-  { id: '3', label: 'OBS canvas', role: 'Lower', detail: 'captured, not a display' },
+const screens = [
+  { id: '1', label: 'DELL U2422H', detail: '1920 × 1080 · primary', role: 'Main' },
+  { id: '2', label: 'EPSON EB-X06', detail: '1024 × 768 · extended', role: 'Lower' },
+  { id: '3', label: 'OBS canvas', detail: 'captured, not a display', role: 'Lower' },
 ]
+
+function VisualsPanel() {
+  return (
+    <div className="flex h-full flex-col gap-3">
+      <div className="flex items-center justify-between border-b border-line pb-3">
+        <div className="flex items-baseline gap-3">
+          <span className="text-[15px] font-semibold">Visuals</span>
+          <span className="text-[11px] text-faint">2 screens detected</span>
+        </div>
+        <span className="depth relative rounded-[7px] px-2 py-1 text-[10px] text-muted">Identify Monitors</span>
+      </div>
+
+      <div className="relative min-h-0 flex-1 rounded-[10px] bg-white/[0.015] px-3 pb-3 pt-6">
+        <span className="absolute left-3 top-2 text-[9px] uppercase tracking-[0.12em] text-faint">Display map</span>
+        <div className="flex h-full items-center justify-center gap-3">
+          {screens.slice(0, 2).map((screen, i) => (
+            <motion.div
+              key={screen.id}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.06 }}
+              className={cx(
+                'depth relative flex min-h-0 w-[46%] flex-col rounded-[10px] p-2.5',
+                i === 0
+                  ? 'bg-white/[0.06] [--depth-edge:rgb(181_206_165/0.6)]'
+                  : 'bg-white/[0.02]',
+              )}
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] text-faint">Screen {screen.id}</span>
+                <span
+                  className={cx(
+                    'shrink-0 rounded-[5px] px-1.5 py-0.5 text-[9px] font-medium',
+                    i === 0 ? 'bg-accent/20 text-accent' : 'bg-white/[0.06] text-muted',
+                  )}
+                >
+                  {i === 0 ? 'Presenting' : 'Available'}
+                </span>
+              </div>
+              <div className="mt-2 aspect-[16/9] rounded-[7px] bg-[radial-gradient(120%_100%_at_30%_0%,#33402f,#101410_65%)] shadow-[inset_0_0_20px_6px_rgb(0_0_0/0.45)]" />
+              <p className="mt-2 truncate text-[11px] text-muted">{screen.label}</p>
+              <p className="truncate text-[9px] text-faint">{screen.detail}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      <div className="depth relative flex flex-wrap items-center gap-3 rounded-[10px] bg-black/40 px-3 py-2">
+        <span className="shrink-0 text-[10px] text-faint">Transition</span>
+        <div className="flex items-center gap-0.5 rounded-[7px] bg-white/[0.05] p-0.5 text-[10px]">
+          <span className="rounded-[5px] bg-accent px-1.5 py-0.5 font-medium text-[#1b231c]">Cut</span>
+          <span className="rounded-[5px] px-1.5 py-0.5 text-muted">Fade</span>
+        </div>
+        <span className="ml-auto text-[10px] text-faint">0.35 s</span>
+      </div>
+    </div>
+  )
+}
 
 function OutputPanel() {
   return (
@@ -206,11 +267,10 @@ function OutputPanel() {
           <span className="text-[15px] font-semibold">Output</span>
           <span className="text-[11px] text-faint">3 screens detected</span>
         </div>
-        <span className="depth relative rounded-[7px] px-2 py-1 text-[10px] text-muted">Identify Monitors</span>
       </div>
 
       <div className="grid min-h-0 flex-1 grid-cols-1 gap-2 sm:grid-cols-3">
-        {outputScreens.map((screen, i) => (
+        {screens.map((screen, i) => (
           <motion.div
             key={screen.id}
             initial={{ opacity: 0, y: 8 }}
@@ -336,6 +396,124 @@ function Slider({ label, value, unit }: { label: string; value: number; unit: st
       </div>
       <div className="mt-1.5 h-1 rounded-full bg-white/[0.08]">
         <div className="h-full rounded-full bg-accent" style={{ width: `${Math.min(value, 100)}%` }} />
+      </div>
+    </div>
+  )
+}
+
+const presetTabs = [
+  { name: 'Inter, reference first', meta: 'English · Main', active: true },
+  { name: 'Poppins + Tamil', meta: 'Bilingual · Main', active: false },
+  { name: 'Tamil, reference first', meta: 'Tamil · Main', active: false },
+  { name: 'STMZH lower third', meta: 'Tamil · Lower', active: false },
+]
+
+function PresetsPanel() {
+  return (
+    <div className="flex h-full flex-col gap-3">
+      <div className="flex items-center justify-between border-b border-line pb-3">
+        <div className="flex items-baseline gap-3">
+          <span className="text-[15px] font-semibold">Presets</span>
+          <span className="text-[11px] text-faint">24 built-in looks</span>
+        </div>
+        <div className="flex items-center gap-0.5 rounded-[7px] bg-white/[0.05] p-0.5 text-[10px]">
+          <span className="rounded-[5px] bg-accent px-1.5 py-0.5 font-medium text-[#1b231c]">Main</span>
+          <span className="rounded-[5px] px-1.5 py-0.5 text-muted">Lower</span>
+        </div>
+      </div>
+
+      <div className="grid min-h-0 flex-1 grid-cols-2 gap-2 sm:grid-cols-4">
+        {presetTabs.map((preset, i) => (
+          <motion.div
+            key={preset.name}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.06 }}
+            className={cx(
+              'depth relative flex min-h-0 flex-col gap-1.5 rounded-[10px] p-2.5',
+              preset.active ? 'bg-white/[0.06] [--depth-edge:rgb(181_206_165/0.6)]' : 'bg-white/[0.02]',
+            )}
+          >
+            <div className="aspect-[4/3] rounded-[7px] bg-[radial-gradient(120%_100%_at_30%_0%,#33402f,#101410_65%)] px-2 py-1.5 shadow-[inset_0_0_20px_6px_rgb(0_0_0/0.45)]">
+              <p className="text-[7px] uppercase tracking-[0.14em] text-accent">Psalm 23:1</p>
+              <p className="mt-1 line-clamp-2 text-[8px] leading-snug text-white/90">The Lord is my shepherd; I shall not want.</p>
+            </div>
+            <p className="truncate text-[10px] text-fg">{preset.name}</p>
+            <p className="truncate text-[9px] text-faint">{preset.meta}</p>
+          </motion.div>
+        ))}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2 text-[10px]">
+        <span className="depth relative rounded-[7px] bg-accent px-2 py-1 font-medium text-[#1b231c]">Apply</span>
+        <span className="depth relative rounded-[7px] px-2 py-1 text-muted">Save main look</span>
+        <span className="depth relative rounded-[7px] px-2 py-1 text-muted">Save lower look</span>
+        <span className="ml-auto text-faint">Applying keeps the current verse</span>
+      </div>
+    </div>
+  )
+}
+
+const settingsGroups: { label: string; value: string; choices?: string[]; toggle?: boolean }[] = [
+  { label: 'Theme', value: 'System', choices: ['Dark', 'Light', 'System'] },
+  { label: 'Interface language', value: 'English', choices: ['English', 'தமிழ்', '日本語'] },
+  { label: 'Auto present', value: 'On', toggle: true },
+  { label: 'Book name language', value: 'Primary', choices: ['Primary', 'Secondary'] },
+  { label: 'Tamil encoding', value: 'Unicode', choices: ['Unicode', 'STMZH'] },
+]
+
+function SettingsPanel() {
+  return (
+    <div className="flex h-full flex-col gap-3">
+      <div className="flex items-center justify-between border-b border-line pb-3">
+        <div className="flex items-baseline gap-3">
+          <span className="text-[15px] font-semibold">Settings</span>
+          <span className="text-[11px] text-faint">Saved as you go</span>
+        </div>
+        <span className="text-[10px] text-faint">Three interface languages</span>
+      </div>
+
+      <ul className="flex min-h-0 flex-1 flex-col gap-1.5">
+        {settingsGroups.map((group, i) => (
+          <motion.li
+            key={group.label}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.05 }}
+            className="depth relative flex h-9 items-center gap-3 rounded-[9px] bg-white/[0.03] px-3 text-[11px]"
+          >
+            <span className="shrink-0 text-muted">{group.label}</span>
+            {group.toggle ? (
+              <span className="ml-auto flex items-center gap-2 text-faint">
+                {group.value}
+                <span className="relative h-4 w-7 rounded-full bg-accent/30">
+                  <span className="absolute right-0.5 top-0.5 size-3 rounded-full bg-accent" />
+                </span>
+              </span>
+            ) : (
+              <span className="ml-auto flex items-center gap-0.5 text-faint">
+                {group.choices?.map((choice) => (
+                  <span
+                    key={choice}
+                    className={cx(
+                      'rounded-[5px] px-1.5 py-0.5',
+                      choice === group.value ? 'bg-accent/20 text-accent' : undefined,
+                    )}
+                  >
+                    {choice}
+                  </span>
+                ))}
+              </span>
+            )}
+          </motion.li>
+        ))}
+      </ul>
+
+      <div className="depth relative flex flex-wrap items-center gap-x-4 gap-y-1 rounded-[10px] bg-black/40 px-3 py-2 text-[10px] text-faint">
+        <span className="text-muted">Noto Sans Tamil</span>
+        <span>Size 112%</span>
+        <span>Line height 1.00×</span>
+        <span className="ml-auto">Reset</span>
       </div>
     </div>
   )
