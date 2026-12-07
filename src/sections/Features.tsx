@@ -16,6 +16,7 @@ const visuals: Record<string, () => ReactElement> = {
   screens: ScreensVisual,
   stage: StageVisual,
   presets: PresetsVisual,
+  highlights: HighlightsVisual,
   settings: SettingsVisual,
 }
 
@@ -32,7 +33,11 @@ export function Features() {
                 key={item.key}
                 delay={(i % 3) * 0.08}
                 id={item.key === 'languages' || item.key === 'presets' ? item.key : undefined}
-                className={cx('scroll-mt-24', item.span === 2 && 'lg:col-span-2')}
+                className={cx(
+                  'scroll-mt-24',
+                  item.span === 2 && 'lg:col-span-2',
+                  item.span === 3 && 'lg:col-span-3',
+                )}
               >
                 <article
                   className="depth group relative flex h-full flex-col overflow-hidden rounded-card bg-surface shadow-glow transition-colors duration-300 hover:[--depth-edge:rgb(255_255_255/0.22)]"
@@ -291,22 +296,111 @@ function MiniSlider({ label, value, max, unit }: { label: string; value: number;
   )
 }
 
-function PresetsVisual() {
+const highlightLines = [
+  {
+    n: 15,
+    before: 'That whosoever believeth in him should not perish, but have ',
+    marked: 'eternal life',
+    after: '.',
+    style: 'underline' as const,
+  },
+  {
+    n: 16,
+    before: 'For God so loved the ',
+    marked: 'world',
+    after: ', that he gave his only begotten Son…',
+    style: 'marker' as const,
+  },
+]
+
+function HighlightsVisual() {
   return (
     <div className="absolute inset-0 flex flex-col justify-center gap-3 p-4 lg:p-5">
+      <div className="flex items-center justify-between text-[10px]">
+        <span className="uppercase tracking-[0.12em] text-faint">John 3</span>
+        <span className="depth relative inline-flex items-center gap-1.5 rounded-[7px] px-2 py-1 text-accent">
+          <span className="round size-1.5 bg-accent" />
+          Highlight brush on
+        </span>
+      </div>
+
+      <div className="depth relative flex flex-col gap-2 rounded-[12px] bg-white/[0.02] p-3">
+        {highlightLines.map((line) => (
+          <div key={line.n} className="flex items-start gap-2">
+            <span className="w-3 shrink-0 pt-0.5 text-[10px] tabular-nums text-faint">{line.n}</span>
+            <p className="text-[12px] leading-snug text-muted">
+              {line.before}
+              <span
+                className={
+                  line.style === 'marker'
+                    ? 'rounded-[3px] bg-accent/30 px-0.5 text-fg'
+                    : 'text-fg underline decoration-accent decoration-2 underline-offset-[3px]'
+                }
+              >
+                {line.marked}
+              </span>
+              {line.after}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
+        {['Marker', 'Underline', 'Soft block', 'Text colour'].map((style, i) => (
+          <span
+            key={style}
+            className={cx(
+              'rounded-[6px] px-2 py-1',
+              i === 0 ? 'bg-accent/20 text-accent' : 'bg-white/[0.04] text-muted',
+            )}
+          >
+            {style}
+          </span>
+        ))}
+        <span className="ml-auto inline-flex items-center gap-1.5 text-faint">
+          <span className="round size-2.5 bg-accent" />
+          #B5CEA5
+        </span>
+      </div>
+    </div>
+  )
+}
+
+const presetCards = [
+  { name: 'Reference first', meta: 'English · Main', active: true },
+  { name: 'Poppins + Tamil', meta: 'Bilingual · Main', active: false },
+]
+
+function PresetsVisual() {
+  return (
+    <div className="absolute inset-0 flex flex-col justify-center gap-2.5 p-4 lg:p-5">
       <div className="flex items-center justify-between text-[10px]">
         <span className="uppercase tracking-[0.12em] text-faint">Presets</span>
         <span className="rounded-[6px] bg-white/[0.04] px-1.5 py-0.5 text-muted">24 looks · Main</span>
       </div>
 
-      <div className="depth relative rounded-[12px] bg-[radial-gradient(120%_100%_at_30%_0%,#33402f,#101410_65%)] px-3 py-2.5 [--depth-edge:rgb(181_206_165/0.45)]">
-        <p className="text-[9px] uppercase tracking-[0.14em] text-accent">Psalm 23:1</p>
-        <p className="mt-1 line-clamp-2 text-[10px] leading-snug text-white/90">The Lord is my shepherd; I shall not want.</p>
+      <div className="flex min-h-0 flex-1 gap-2">
+        {presetCards.map((preset) => (
+          <div
+            key={preset.name}
+            className={cx(
+              'depth relative flex min-w-0 flex-1 flex-col rounded-[10px] p-1.5',
+              preset.active ? 'bg-white/[0.06] [--depth-edge:rgb(181_206_165/0.45)]' : 'bg-white/[0.02]',
+            )}
+          >
+            <div className="relative flex min-h-0 flex-1 flex-col justify-center overflow-hidden rounded-[7px] bg-[radial-gradient(120%_100%_at_30%_0%,#33402f,#101410_65%)] px-2 py-1.5 shadow-[inset_0_0_20px_6px_rgb(0_0_0/0.45)]">
+              <p className="text-[7px] uppercase tracking-[0.14em] text-accent">Psalm 23:1</p>
+              <p className="mt-0.5 line-clamp-2 text-[8px] leading-snug text-white/90">The Lord is my shepherd; I shall not want.</p>
+            </div>
+            <p className="mt-1 truncate text-[9px] text-fg">{preset.name}</p>
+            <p className="truncate text-[8px] text-faint">{preset.meta}</p>
+          </div>
+        ))}
       </div>
 
       <div className="flex items-center gap-1.5 text-[10px]">
         <span className="rounded-[6px] bg-accent px-2 py-1 font-medium text-[#1b231c]">Apply</span>
-        <span className="rounded-[6px] bg-white/[0.05] px-2 py-1 text-muted">Save main</span>
+        <span className="rounded-[6px] bg-white/[0.05] px-2 py-1 text-muted">Save</span>
         <span className="ml-auto inline-flex items-center gap-1 text-faint">
           <Check className="size-2.5 text-accent" />
           Undo
@@ -320,12 +414,14 @@ const settingRows: { label: string; value: string; choices?: string[]; toggle?: 
   { label: 'Theme', value: 'System', choices: ['Dark', 'Light', 'System'] },
   { label: 'Interface language', value: 'English', choices: ['English', 'தமிழ்', '日本語'] },
   { label: 'Auto present', value: 'On', toggle: true },
+  { label: 'Transition', value: 'Fade', choices: ['Cut', 'Fade'] },
   { label: 'Tamil encoding', value: 'Unicode', choices: ['Unicode', 'STMZH'] },
 ]
 
 function SettingsVisual() {
   return (
-    <div className="absolute inset-0 flex flex-col justify-center gap-2 p-4 lg:p-5">
+    <div className="absolute inset-0 flex flex-col justify-center p-4 lg:p-5">
+      <div className="mx-auto flex w-full max-w-[560px] flex-col gap-2">
       <div className="flex items-center justify-between text-[10px]">
         <span className="uppercase tracking-[0.12em] text-faint">Settings</span>
         <span className="text-[9px] text-faint">Saved automatically</span>
@@ -339,7 +435,7 @@ function SettingsVisual() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.06, duration: 0.4 }}
-            className="depth relative flex h-8 items-center gap-2 rounded-[9px] bg-white/[0.03] px-2.5 text-[10px]"
+            className="depth relative flex h-7 items-center gap-2 rounded-[9px] bg-white/[0.03] px-2.5 text-[9px]"
           >
             <span className="shrink-0 text-muted">{row.label}</span>
             {row.toggle ? (
@@ -369,6 +465,7 @@ function SettingsVisual() {
       </div>
 
       <p className="text-[9px] text-faint">Noto Sans Tamil · 112% · 1.00×</p>
+      </div>
     </div>
   )
 }

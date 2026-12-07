@@ -86,7 +86,12 @@ const chapter = [
   },
   {
     n: 16,
-    text: 'For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish.',
+    text: (
+      <>
+        For God so loved the <span className="rounded-[3px] bg-accent/25 px-0.5 text-fg">world</span>, that he gave
+        his only begotten Son, that whosoever believeth in him should not perish.
+      </>
+    ),
   },
   {
     n: 17,
@@ -135,7 +140,7 @@ function VersesPanel() {
         ))}
       </ul>
 
-      <p className="mt-auto pt-2 text-[10px] text-faint">Click a verse to project it · right-click to queue it</p>
+      <p className="mt-auto pt-2 text-[10px] text-faint">Click a verse to project it · right-click to queue · H marks words</p>
     </div>
   )
 }
@@ -363,6 +368,22 @@ function DesignPanel() {
                 style={{ background: bg, backgroundSize: i === 3 ? '8px 8px' : undefined }}
               />
             ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[10px] uppercase tracking-[0.12em] text-faint">Highlight</span>
+            {['Marker', 'Underline', 'Soft block', 'Text colour'].map((style, i) => (
+              <span
+                key={style}
+                className={cx(
+                  'rounded-[5px] px-1.5 py-0.5 text-[10px]',
+                  i === 0 ? 'bg-accent/20 text-accent' : 'bg-white/[0.04] text-muted',
+                )}
+              >
+                {style}
+              </span>
+            ))}
+            <span className="ml-auto text-[10px] text-faint">Show highlight: on</span>
           </div>
         </div>
       </div>

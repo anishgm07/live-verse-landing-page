@@ -53,7 +53,7 @@ export const features = {
   eyebrow: 'Built for the operator',
   title: 'Everything you need in the thirty seconds before service',
   description:
-    'No plugins, no cloud account, no separate font install. Three Bibles, twenty-four built-in looks, the Tamil fonts, the backgrounds and the queue all live on the presentation PC.',
+    'No plugins, no cloud account, no separate font install. Three Bibles, twenty-four built-in looks, the Tamil fonts, the backgrounds, the queue and the highlighter all live on the presentation PC.',
   items: [
     {
       key: 'lookup',
@@ -105,11 +105,18 @@ export const features = {
       span: 1,
     },
     {
+      key: 'highlights',
+      title: 'Mark the words that matter',
+      description:
+        'Drag the brush across a verse — marker, underline, soft block or text colour — and the marks follow it to the screen.',
+      span: 2,
+    },
+    {
       key: 'settings',
       title: 'Set once, then forget it',
       description:
-        'Theme, interface language, auto present, book-name language and per-language fonts, with 120 Senthamizh faces.',
-      span: 2,
+        'Theme, interface language, auto present, transitions and per-language fonts, with 120 Senthamizh faces.',
+      span: 3,
     },
   ],
 }
@@ -167,7 +174,7 @@ export const showcase = {
       key: 'design',
       title: 'Design',
       description:
-        'Type, colour and background for Main and Lower, sized per output.'
+        'Type, colour, background and highlights for Main and Lower, sized per output.'
     },
     {
       key: 'presets',
@@ -185,7 +192,7 @@ export const showcase = {
 }
 
 export const metrics: { value: number; label: string; decimals?: number; suffix?: string }[] = [
-  { value: 31102, label: 'Verses in each bundled Bible' },
+  { value: 31102, label: 'Verses in the English and Tamil Bibles' },
   { value: 24, label: 'Built-in preset looks' },
   { value: 120, label: 'Senthamizh fonts embedded' },
   { value: 0, label: 'Fonts to install on the presentation PC' },
@@ -208,7 +215,7 @@ export const faq = {
     },
     {
       q: 'How does the Tamil support work?',
-      a: 'Tamil is a first-class text mode. Unicode Tamil uses the bundled Noto Sans Tamil. Legacy Senthamizh mode converts Unicode on the fly and lets you pick from 120 embedded faces, naming the missing glyph in the status bar if a face cannot render a character. Each mode keeps its own verse and reference font, size and line height.',
+      a:         'Tamil is a first-class text mode. Unicode Tamil uses the bundled Noto Sans Tamil. Legacy Senthamizh mode converts Unicode on the fly and lets you pick from 120 embedded faces, naming the missing glyph in the status bar if a face cannot render a character. Each output keeps its own verse and reference font, size and line height; tick Match main on the Lower bar to follow Main typography.',
     },
     {
       q: 'Is Japanese a full Bible?',
@@ -217,6 +224,10 @@ export const faq = {
     {
       q: 'Can I save my own look?',
       a: 'Yes. Presets previews the built-in looks on Psalm 23:1, and Save main look or Save lower look stores the active output under a name — saving the same name again updates it. Applying a look keeps your current verse and reading choices, and the toast can undo the apply.',
+    },
+    {
+      q: 'Can I highlight part of a verse?',
+      a: 'Yes. Arm the highlight brush with H, or mark words directly in the live preview, then choose Marker, Underline, Soft block or Text color and set the colour. Marks follow the verse into the preview, the projector, the queue and Recent; R clears the current chapter, and each output can hide them with Show highlight.',
     },
     {
       q: 'Is the interface available in Tamil and Japanese?',
@@ -246,7 +257,7 @@ export const download = {
   title: 'Install it before the service, not during it',
   description:
     'One installer with the English, Tamil and Japanese text, the Tamil fonts, the twenty-four preset looks and the backgrounds already inside. No account, no add-ons, nothing else to fetch.',
-  meta: ['Windows 10 and 11 · 64-bit', 'Version 1.0.0', 'About 45 MB'],
+  meta: ['Windows 10 and 11 · 64-bit', 'Version 1.0.0', 'About 60 MB'],
   note: 'Installs per-user to %LOCALAPPDATA%\\Programs\\LiveVerse, so no administrator rights are needed.',
   primary: { label: 'Download for Windows', href: releases },
   secondary: { label: 'Read the FAQ', href: '#faq' },
